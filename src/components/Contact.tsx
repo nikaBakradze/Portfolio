@@ -44,12 +44,11 @@ export const Contact: React.FC = () => {
     <section id="contact" className="relative w-full bg-[#242424] pt-16 pb-20 md:pt-20 md:pb-24 mt-20 overflow-hidden">
       <div className="max-w-277.5 mx-auto px-4 relative z-10 flex flex-col lg:flex-row justify-between gap-12 lg:gap-20">
         
-        {/* მარცხენა მხარე */}
         <motion.div
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 14 }}
+          transition={{ type: 'spring' as const, stiffness: 90, damping: 14 }}
           className="flex-1 text-center lg:text-left relative"
         >
           <h2 className="text-5xl md:text-7xl lg:text-[88px] font-bold text-white tracking-tight leading-none">
@@ -70,12 +69,11 @@ export const Contact: React.FC = () => {
           />
         </motion.div>
 
-        {/* მარჯვენა მხარე - ფორმა */}
         <motion.div
           initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 14, delay: 0.1 }}
+          transition={{ type: 'spring' as const, stiffness: 90, damping: 14, delay: 0.1 }}
           className="flex-1 w-full max-w-111.25 mx-auto lg:mx-0"
         >
           <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-8">
@@ -85,7 +83,7 @@ export const Contact: React.FC = () => {
                 name="user_name"
                 required
                 placeholder="NAME"
-                className="w-full bg-transparent border-b border-[#D9D9D9] pb-4 text-white uppercase text-[16px] tracking-[-0.22px] focus:outline-none focus:border-[#4EE1A0] transition-colors placeholder:text-[#D9D9D9]/50"
+                className="w-full bg-transparent border-b border-[#D9D9D9] pb-4 text-white text-[16px] tracking-[-0.22px] focus:outline-none focus:border-[#4EE1A0] transition-colors placeholder:text-[#D9D9D9]/50"
               />
             </motion.div>
 
@@ -95,7 +93,7 @@ export const Contact: React.FC = () => {
                 name="user_email"
                 required
                 placeholder="EMAIL"
-                className="w-full bg-transparent border-b border-[#D9D9D9] pb-4 text-white uppercase text-[16px] tracking-[-0.22px] focus:outline-none focus:border-[#4EE1A0] transition-colors placeholder:text-[#D9D9D9]/50"
+                className="w-full bg-transparent border-b border-[#D9D9D9] pb-4 text-white text-[16px] tracking-[-0.22px] focus:outline-none focus:border-[#4EE1A0] transition-colors placeholder:text-[#D9D9D9]/50"
               />
             </motion.div>
 
@@ -105,7 +103,7 @@ export const Contact: React.FC = () => {
                 required
                 rows={4}
                 placeholder="MESSAGE"
-                className="w-full bg-transparent border-b border-[#D9D9D9] pb-4 text-white uppercase text-[16px] tracking-[-0.22px] focus:outline-none focus:border-[#4EE1A0] transition-colors resize-none placeholder:text-[#D9D9D9]/50"
+                className="w-full bg-transparent border-b border-[#D9D9D9] pb-4 text-white text-[16px] tracking-[-0.22px] focus:outline-none focus:border-[#4EE1A0] transition-colors resize-none placeholder:text-[#D9D9D9]/50"
               />
             </motion.div>
 
