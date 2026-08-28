@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import bakeryImg from '../assets/bakery landing page.png';
 import scootImg from '../assets/scoot multipage website.png';
 import entertainmentImg from '../assets/entertainment web app.png';
@@ -67,7 +67,7 @@ const projectsData: Project[] = [
   },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -77,7 +77,7 @@ const containerVariants = {
   },
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 50, scale: 0.95 },
   visible: {
     opacity: 1,
@@ -94,8 +94,7 @@ const cardVariants = {
 export const Projects: React.FC = () => {
   return (
     <section id="projects" className="w-full max-w-277.5 mx-auto px-4 py-16 md:py-24">
-
-
+      {/* ჰედერი */}
       <div className="flex items-center justify-between mb-10 md:mb-20 overflow-hidden">
         <motion.h2
           initial={{ opacity: 0, x: -40 }}
@@ -121,8 +120,7 @@ export const Projects: React.FC = () => {
         </motion.a>
       </div>
 
-
-
+      {/* პროექტების ბადე */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -137,7 +135,7 @@ export const Projects: React.FC = () => {
             whileTap={{ scale: 0.98 }}
             className="flex flex-col group p-4 sm:p-5 md:p-0 rounded-2xl bg-[#1C1C1C] md:bg-transparent border border-white/10 md:border-none shadow-xl md:shadow-none transition-all duration-300 hover:border-[#4EE1A0]/40"
           >
-
+            {/* ფოტოს კონტეინერი */}
             <div className="relative overflow-hidden rounded-xl bg-[#151515]">
               <motion.img
                 src={project.imageUrl}
@@ -145,7 +143,7 @@ export const Projects: React.FC = () => {
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
               />
 
-
+              {/* Hover Overlay დესკტოპისთვის */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileHover={{ opacity: 1 }}
@@ -175,6 +173,7 @@ export const Projects: React.FC = () => {
               </motion.div>
             </div>
 
+            {/* პროექტის სათაური */}
             <motion.h3
               whileHover={{ x: 5 }}
               transition={{ type: 'spring', stiffness: 300 }}
@@ -183,6 +182,7 @@ export const Projects: React.FC = () => {
               {project.title}
             </motion.h3>
 
+            {/* ტექნოლოგიების ჩამონათვალი */}
             <div className="mt-3 md:mt-6 flex flex-wrap gap-x-4 md:gap-x-9 gap-y-2">
               {project.technologies.map((tech) => (
                 <span key={tech} className="text-[#D9D9D9] text-[14px] sm:text-[16px] md:text-[18px] font-medium uppercase">
@@ -191,6 +191,7 @@ export const Projects: React.FC = () => {
               ))}
             </div>
 
+            {/* მობილურისთვის გამოყოფილი ღილაკები ბარათის ბოლოში */}
             <div className="flex md:hidden items-center gap-6 mt-6 pt-4 border-t border-white/10">
               <a
                 href={project.projectUrl}
