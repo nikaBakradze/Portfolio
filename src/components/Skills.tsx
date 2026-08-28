@@ -1,5 +1,7 @@
 import React from 'react';
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+
 import htmlIcon from '../assets/html.svg';
 import cssIcon from '../assets/css.svg';
 import jsIcon from '../assets/javascript.svg';
@@ -27,8 +29,7 @@ const skillsData: Skill[] = [
   { id: 8, title: 'Python', experience: '1+ year', icon: pythonIcon },
 ];
 
-
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -38,7 +39,7 @@ const containerVariants = {
   },
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 40, scale: 0.9, rotateX: -15 },
   visible: {
     opacity: 1,
@@ -46,7 +47,7 @@ const cardVariants = {
     scale: 1,
     rotateX: 0,
     transition: {
-      type: 'spring',
+      type: 'spring' as const,
       stiffness: 120,
       damping: 12,
     },
@@ -55,7 +56,7 @@ const cardVariants = {
 
 export const Skills: React.FC = () => {
   return (
-    <section className="relative w-full max-w-277.5 mx-auto px-4 py-12 md:py-18 border-t border-white/40 border-b overflow-hidden">
+    <section className="relative w-full max-w-277.5 mx-auto px-4 py-12 md:py-18 border-t border-white/40 border-b border-white/20 overflow-hidden">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -70,10 +71,11 @@ export const Skills: React.FC = () => {
             whileHover={{ 
               scale: 1.05, 
               y: -8,
-              transition: { type: 'spring', stiffness: 300, damping: 15 }
+              transition: { type: 'spring' as const, stiffness: 300, damping: 15 }
             }}
-            className="flex flex-col gap-2 items-center sm:items-start p-3 rounded-2xl bg-white/0 hover:bg-white/5 transition-colors cursor-pointer group">
-           <div className="flex items-center gap-3">
+            className="flex flex-col gap-2 items-center sm:items-start p-3 rounded-2xl bg-white/0 hover:bg-white/5 transition-colors cursor-pointer group"
+          >
+            <div className="flex items-center gap-3">
               <motion.img
                 src={skill.icon}
                 alt={skill.title}
