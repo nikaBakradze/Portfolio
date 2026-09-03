@@ -7,7 +7,7 @@ import scootImg from '../assets/scoot multipage website.png';
 import entertainmentImg from '../assets/entertainment web app.png';
 import planetsImg from '../assets/the planets.png';
 import weatherImg from '../assets/weather website.png';
-import rockstarImg from '../assets/rockstar games.png';
+import kanbanImg from '../assets/Kanban.svg';
 
 interface Project {
   id: number;
@@ -35,14 +35,13 @@ const projectsData: Project[] = [
     projectUrl: 'https://scoot-multipage-website-xy21.vercel.app/',
     codeUrl: 'https://github.com/nikaBakradze/Scoot-Multipage-Website',
   },
-  {
-    id: 3,
-    title: 'ENTERTAINMENT WEB APP',
-    technologies: ['REACT', 'TYPESCRIPT', 'TAILWIND', 'NODE.JS'],
-    imageUrl: entertainmentImg,
-    projectUrl: 'https://entertainment-web-app-wheat.vercel.app/',
-    codeUrl: 'https://github.com/nikaBakradze/entertainment-web-app',
-  },
+  { 
+    id: 3, 
+    title: 'Kanban Task Management', 
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MySQL', 'JWT'], 
+    imageUrl: kanbanImg, 
+    projectUrl: 'https://kanban-seven-silk.vercel.app/register', 
+    codeUrl: 'https://github.com/nikaBakradze/kanban-frontend', },
   {
     id: 4,
     title: 'THE PLANETS',
@@ -61,11 +60,11 @@ const projectsData: Project[] = [
   },
   {
     id: 6,
-    title: 'ROCKSTAR GAMES',
-    technologies: ['REACT', 'TYPESCRIPT', 'TAILWIND', 'FRAMER MOTION'],
-    imageUrl: rockstarImg,
-    projectUrl: 'https://rockstar-games-landing-page-cyan.vercel.app/',
-    codeUrl: 'https://github.com/nikaBakradze/Rockstar-Games-Landing-Page',
+    title: 'ENTERTAINMENT WEB APP',
+    technologies: ['REACT', 'TYPESCRIPT', 'TAILWIND', 'NODE.JS'],
+    imageUrl: entertainmentImg,
+    projectUrl: 'https://entertainment-web-app-wheat.vercel.app/',
+    codeUrl: 'https://github.com/nikaBakradze/entertainment-web-app',
   },
 ];
 
