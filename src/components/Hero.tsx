@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import profileImg from '../assets/pfp - portfolio.png';
 import ringsBg from '../assets/Group 26.svg';
-import certificate from '../assets/certificatee.pdf';
 
 export const Hero: React.FC = () => {
   return (
