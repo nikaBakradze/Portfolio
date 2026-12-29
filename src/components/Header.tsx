@@ -26,9 +26,9 @@ export const Header: React.FC = () => {
         <ul className="flex items-center gap-7">
           {[
             { icon: githubIcon, url: 'https://github.com/nikaBakradze', label: 'GitHub' },
-            { icon: linkedinIcon, url: 'https://linkedin.com', label: 'LinkedIn' },
-            { icon: instagramIcon, url: 'https://instagram.com', label: 'Instagram' },
-            { icon: facebookIcon, url: 'https://facebook.com', label: 'Facebook' },
+            { icon: linkedinIcon, url: 'https://www.linkedin.com/in/nika-bakradze-aba496387/', label: 'LinkedIn' },
+            { icon: instagramIcon, url: 'https://www.instagram.com/_nbakradzeee/', label: 'Instagram' },
+            { icon: facebookIcon, url: 'https://www.facebook.com/Nika.bakradze0', label: 'Facebook' },
           ].map((social, index) => (
             <motion.li
               key={social.label}

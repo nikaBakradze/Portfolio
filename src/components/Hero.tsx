@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import profileImg from '../assets/pfp - portfolio.png';
+import profileImg from '../assets/Nika.webp';
 import ringsBg from '../assets/Group 26.svg';
 
 export const Hero: React.FC = () => {
@@ -61,7 +61,7 @@ export const Hero: React.FC = () => {
           >
             Based in the Georgia, Rustavi.
             <br />
-            i am junior frontend developer focused on building clean,
+            i am junior Full-stack developer focused on building clean,
             responsive, and user-friendly websites.
           </motion.p>
 

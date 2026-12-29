@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/nika-bakradze-aba496387/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/_nbakradzeee/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/Nika.bakradze0"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
