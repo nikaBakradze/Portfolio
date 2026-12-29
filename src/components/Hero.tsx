@@ -1,11 +1,51 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import profileImg from '../assets/Nika.webp';
 import ringsBg from '../assets/Group 26.svg';
 
 export const Hero: React.FC = () => {
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (
+      event.pointerType === 'touch' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const glow = glowRef.current;
+
+    if (!glow) return;
+
+    glow.style.left = `${event.clientX - bounds.left}px`;
+    glow.style.top = `${event.clientY - bounds.top}px`;
+  };
+
+  const resetGlowPosition = () => {
+    if (!glowRef.current) return;
+    glowRef.current.style.left = '50%';
+    glowRef.current.style.top = '46%';
+  };
+
   return (
-    <section className="relative w-full max-w-277.5 mx-auto px-4 pt-10 md:pt-16 pb-16 md:pb-28 border-b border-[#242424]">
+    <section
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetGlowPosition}
+      className="relative isolate w-full max-w-277.5 mx-auto px-4 pt-10 md:pt-16 pb-16 md:pb-28 border-b border-[#242424]"
+    >
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute z-0 h-[27rem] w-[44rem] max-w-[120vw] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-[72px] transition-[left,top] duration-700 ease-out motion-reduce:transition-none"
+        style={{
+          left: '50%',
+          top: '46%',
+          background:
+            'radial-gradient(ellipse at center, rgba(78, 225, 160, 0.22) 0%, rgba(78, 225, 160, 0.10) 34%, rgba(78, 225, 160, 0.035) 55%, transparent 74%)',
+        }}
+      />
       <motion.img
         initial={{ opacity: 0, x: -80, rotate: -5 }}
         whileInView={{ opacity: 0.75, x: 0, rotate: 0 }}
