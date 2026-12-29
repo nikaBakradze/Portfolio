@@ -1,6 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 
 import htmlIcon from '../assets/html.svg';
 import cssIcon from '../assets/css.svg';
@@ -14,86 +12,73 @@ import pythonIcon from '../assets/python.svg';
 interface Skill {
   id: number;
   title: string;
-  experience: string;
   icon: string;
 }
 
 const skillsData: Skill[] = [
-  { id: 1, title: 'HTML5', experience: '1 Year Experience', icon: htmlIcon },
-  { id: 2, title: 'CSS', experience: '1 Year Experience', icon: cssIcon },
-  { id: 3, title: 'Javascript', experience: '1 Year Experience', icon: jsIcon },
-  { id: 4, title: 'React', experience: '6 months Experience', icon: reactIcon },
-  { id: 5, title: 'TypeScript', experience: '5 months Experience', icon: tsIcon },
-  { id: 6, title: 'Tailwind CSS', experience: '1 year Experience', icon: tailwindIcon },
-  { id: 7, title: 'Node.js', experience: 'Learning', icon: nodeIcon },
-  { id: 8, title: 'Python', experience: '1+ year', icon: pythonIcon },
+  { id: 1, title: 'HTML5', icon: htmlIcon },
+  { id: 2, title: 'CSS', icon: cssIcon },
+  { id: 3, title: 'JavaScript', icon: jsIcon },
+  { id: 4, title: 'React', icon: reactIcon },
+  { id: 5, title: 'TypeScript', icon: tsIcon },
+  { id: 6, title: 'Tailwind CSS', icon: tailwindIcon },
+  { id: 7, title: 'Node.js', icon: nodeIcon },
+  { id: 8, title: 'Python', icon: pythonIcon },
 ];
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 40, scale: 0.9, rotateX: -15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    rotateX: 0,
-    transition: {
-      type: 'spring' as const,
-      stiffness: 120,
-      damping: 12,
-    },
-  },
-};
-
 export const Skills: React.FC = () => {
-  return (
-    <section className="relative w-full max-w-277.5 mx-auto px-4 py-12 md:py-18 border-t border-white/40 border-b border-white/20 overflow-hidden">
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: false, amount: 0.2 }}
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-10 sm:gap-y-12 gap-x-8 text-center sm:text-left relative z-10"
+  const skillCards = (isDuplicate = false) =>
+    skillsData.map((skill) => (
+      <article
+        key={`${isDuplicate ? 'duplicate-' : ''}${skill.id}`}
+        aria-hidden={isDuplicate}
+        className="group flex h-24 w-56 shrink-0 items-center justify-center gap-3 px-5 transition-transform duration-300 hover:-translate-y-1 sm:w-64 md:h-28 md:w-72"
       >
-        {skillsData.map((skill) => (
-          <motion.div
-            key={skill.id}
-            variants={cardVariants}
-            whileHover={{ 
-              scale: 1.05, 
-              y: -8,
-              transition: { type: 'spring' as const, stiffness: 300, damping: 15 }
-            }}
-            className="flex flex-col gap-2 items-center sm:items-start p-3 rounded-2xl bg-white/0 hover:bg-white/5 transition-colors cursor-pointer group"
-          >
-            <div className="flex items-center gap-3">
-              <motion.img
-                src={skill.icon}
-                alt={skill.title}
-                className="w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-[0_0_8px_rgba(78,225,160,0.3)]"
-                whileHover={{ rotate: 360, scale: 1.2 }}
-                transition={{ duration: 0.6, ease: 'easeInOut' }}
-              />
-              <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold text-white tracking-tight leading-tight group-hover:text-[#4EE1A0] transition-colors">
-                {skill.title}
-              </h2>
-            </div>
+        <img
+          src={skill.icon}
+          alt=""
+          className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_0_10px_rgba(78,225,160,0.2)] transition-transform duration-300 group-hover:scale-110 md:h-10 md:w-10"
+        />
 
-            <p className="text-[#D9D9D9] text-[16px] md:text-[18px] font-medium leading-relaxed">
-              {skill.experience}
-            </p>
-          </motion.div>
-        ))}
-      </motion.div>
+        <h2 className="truncate text-2xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[#4EE1A0] md:text-3xl">
+          {skill.title}
+        </h2>
+      </article>
+    ));
+
+  return (
+    <section className="relative w-full overflow-hidden border-y border-white/20 py-8 md:py-10">
+      <style>{`
+        @keyframes skills-marquee {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+
+        .skills-marquee-track {
+          animation: skills-marquee 45s linear infinite;
+          will-change: transform;
+        }
+
+        .skills-marquee:hover .skills-marquee-track {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .skills-marquee-track {
+            animation: none;
+            transform: none;
+          }
+        }
+      `}</style>
+
+      <div className="skills-marquee overflow-hidden">
+        <div className="skills-marquee-track flex w-max gap-4">
+          <div className="flex shrink-0 gap-4">{skillCards()}</div>
+          <div className="flex shrink-0 gap-4" aria-hidden="true">
+            {skillCards(true)}
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
